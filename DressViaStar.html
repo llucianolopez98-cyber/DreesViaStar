@@ -1,0 +1,1521 @@
+cat > /mnt/user-data/outputs/DressViaStar.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DressViaStar ✦ Tu guía definitiva de DTI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════
+   DRESSV IASTAR — CSS GLOBAL
+════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07050f;--bg2:#0e0918;--bg3:#150d22;
+  --rose:#ff3a7e;--rose2:#ff7ab0;--rose3:#ffd0e8;
+  --violet:#9d4edd;--violet2:#c77dff;--violet3:#e0aaff;
+  --cyan:#00f5d4;--cyan2:#7fffed;
+  --gold:#ffd166;--gold2:#ffe599;
+  --neon-green:#39ff14;--neon-pink:#ff10f0;--neon-blue:#00d4ff;
+  --white:#fdfcff;--muted:rgba(253,252,255,0.45);
+  --card:rgba(255,255,255,0.04);--card-b:rgba(255,255,255,0.09);
+  --glow-rose:0 0 30px rgba(255,58,126,0.5);
+  --glow-violet:0 0 30px rgba(157,78,221,0.5);
+  --glow-cyan:0 0 30px rgba(0,245,212,0.4);
+  --r:20px;
+}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--rose) var(--bg)}
+body{font-family:'Raleway',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;min-height:100vh}
+body::-webkit-scrollbar{width:5px}
+body::-webkit-scrollbar-track{background:var(--bg)}
+body::-webkit-scrollbar-thumb{background:var(--rose);border-radius:3px}
+
+/* ── CURSOR ── */
+body{cursor:none}
+#DVcursor{position:fixed;width:10px;height:10px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:var(--glow-rose);transition:transform .06s}
+#DVring{position:fixed;width:28px;height:28px;border:1.5px solid var(--rose2);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .12s ease;opacity:.5}
+
+/* ── PARTICLES ── */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.pt{position:absolute;border-radius:50%;animation:ptFloat linear infinite;pointer-events:none}
+@keyframes ptFloat{0%{transform:translateY(0) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:.5}100%{transform:translateY(-110vh) rotate(720deg);opacity:0}}
+
+/* ── AURORA ── */
+.aurora{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.aurora-band{position:absolute;border-radius:50%;filter:blur(80px);animation:auroraShift ease-in-out infinite;mix-blend-mode:screen}
+@keyframes auroraShift{0%,100%{transform:translate(0,0) scale(1);opacity:.18}50%{transform:translate(30px,-20px) scale(1.15);opacity:.28}}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,var(--rose),var(--violet));color:#fff;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;padding:10px 24px;border-radius:30px;z-index:9999;transition:transform .3s ease;pointer-events:none;box-shadow:var(--glow-rose);letter-spacing:.5px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ══════════════════════════════
+   HEADER / HERO
+══════════════════════════════ */
+header{position:relative;z-index:10;overflow:hidden;padding-bottom:0}
+.hdr-gradient{position:absolute;inset:0;background:linear-gradient(180deg,rgba(157,78,221,.18) 0%,rgba(255,58,126,.1) 50%,transparent 100%);z-index:0}
+
+/* ticker */
+.ticker{background:linear-gradient(90deg,var(--rose),var(--violet),var(--cyan),var(--violet),var(--rose));padding:6px 0;overflow:hidden;position:relative;z-index:5}
+.ticker-t{display:flex;animation:tickRun 30s linear infinite;white-space:nowrap}
+.ticker-t span{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#fff;padding:0 2.2rem;letter-spacing:3px;text-transform:uppercase;opacity:.92}
+@keyframes tickRun{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* hero content */
+.hero{position:relative;z-index:5;text-align:center;padding:4rem 1.5rem 0}
+.hero-crown{font-size:2.4rem;display:block;margin-bottom:.6rem;animation:crownSway 3s ease-in-out infinite}
+@keyframes crownSway{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-8px)}}
+
+.hero-logo{
+  font-family:'Cinzel',serif;
+  font-size:clamp(2.8rem,9vw,7rem);
+  font-weight:900;line-height:.95;
+  background:linear-gradient(135deg,#fff 0%,var(--rose2) 30%,var(--gold) 55%,var(--violet2) 75%,#fff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-2px;margin-bottom:.4rem;
+  filter:drop-shadow(0 0 40px rgba(255,58,126,.5));
+}
+.hero-via{
+  font-family:'Cinzel',serif;font-size:clamp(1rem,3vw,1.8rem);font-weight:600;
+  color:var(--gold);letter-spacing:8px;text-transform:uppercase;
+  margin-bottom:.6rem;opacity:.9;
+}
+.hero-tagline{
+  font-style:italic;font-size:clamp(.85rem,2vw,1.1rem);font-weight:300;
+  color:var(--rose2);letter-spacing:2px;margin-bottom:1.6rem;
+  opacity:.85;
+}
+.hero-tagline span{color:var(--gold);font-weight:600;font-style:normal}
+
+/* stat pills */
+.hero-stats{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.hstat{
+  background:var(--card);border:1px solid var(--card-b);
+  border-radius:14px;padding:.6rem 1.3rem;text-align:center;
+  backdrop-filter:blur(12px);transition:transform .2s,border-color .2s;
+}
+.hstat:hover{transform:translateY(-2px);border-color:var(--rose)}
+.hstat-n{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;color:var(--gold);display:block;line-height:1}
+.hstat-l{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.ldot{display:inline-block;width:7px;height:7px;background:#00e676;border-radius:50%;animation:ldp 1.5s ease-in-out infinite;margin-right:4px}
+@keyframes ldp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+/* creator badge */
+.creator-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,58,126,.1);border:1px solid rgba(255,58,126,.3);
+  border-radius:30px;padding:6px 18px;font-size:11px;font-weight:600;
+  color:var(--rose2);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem;
+}
+.creator-badge::before{content:'✦';color:var(--gold)}
+
+/* hero bottom wave */
+.hero-wave{
+  width:100%;height:80px;margin-top:1.5rem;
+  background:linear-gradient(to bottom,transparent,var(--bg));
+  position:relative;z-index:5;
+}
+
+/* ══════════════════════════════
+   LOGIN MODAL
+══════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(7,5,15,.85);
+  z-index:500;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);
+  animation:fadeIn .3s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  border:1px solid rgba(255,58,126,.35);
+  border-radius:24px;padding:2.5rem 2rem;
+  width:min(420px,92vw);text-align:center;
+  box-shadow:0 0 60px rgba(255,58,126,.2),0 0 120px rgba(157,78,221,.1);
+  position:relative;overflow:hidden;
+  animation:modalIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes modalIn{from{opacity:0;transform:scale(.8) translateY(20px)}to{opacity:1;transform:none}}
+.modal-box::before{content:'';position:absolute;top:-50px;right:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(157,78,221,.2),transparent 70%)}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;transition:color .2s;line-height:1}
+.modal-close:hover{color:var(--rose)}
+.modal-logo{font-family:'Cinzel',serif;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--rose2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.3rem}
+.modal-sub{font-size:12px;color:var(--muted);margin-bottom:1.8rem;letter-spacing:.5px}
+.google-btn{
+  display:flex;align-items:center;justify-content:center;gap:.8rem;
+  width:100%;background:#fff;border:none;border-radius:14px;padding:13px;
+  font-family:'Raleway',sans-serif;font-size:14px;font-weight:700;color:#1f1f1f;
+  cursor:pointer;transition:transform .15s,box-shadow .15s;margin-bottom:.8rem;
+}
+.google-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,255,255,.25)}
+.g-icon{width:20px;height:20px;background:linear-gradient(135deg,#4285f4,#34a853,#fbbc05,#ea4335);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff}
+.modal-or{font-size:11px;color:var(--muted);margin:.5rem 0;letter-spacing:1px}
+.modal-input{
+  width:100%;background:var(--card);border:1px solid var(--card-b);
+  border-radius:12px;padding:11px 14px;
+  font-family:'Raleway',sans-serif;font-size:13px;color:var(--white);
+  outline:none;transition:border-color .2s;margin-bottom:.6rem;
+}
+.modal-input:focus{border-color:var(--rose)}
+.modal-login-btn{
+  width:100%;background:linear-gradient(90deg,var(--rose),var(--violet));
+  border:none;border-radius:12px;padding:12px;
+  font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;color:#fff;
+  cursor:pointer;letter-spacing:.5px;transition:transform .15s,box-shadow .15s;
+}
+.modal-login-btn:hover{transform:translateY(-2px);box-shadow:var(--glow-rose)}
+.modal-terms{font-size:10px;color:var(--muted);margin-top:.8rem;line-height:1.5}
+
+/* user pill */
+.user-pill{
+  display:none;align-items:center;gap:.5rem;
+  position:fixed;top:1rem;right:1.2rem;z-index:400;
+  background:var(--card);border:1px solid var(--card-b);
+  border-radius:30px;padding:6px 14px;
+  font-size:11.5px;font-weight:600;color:var(--white);
+  backdrop-filter:blur(12px);cursor:pointer;
+  transition:border-color .2s;
+}
+.user-pill:hover{border-color:var(--rose)}
+.up-av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--violet));display:flex;align-items:center;justify-content:center;font-size:11px}
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+.site-nav{
+  background:rgba(7,5,15,.9);
+  border-bottom:1px solid rgba(255,58,126,.18);
+  position:sticky;top:0;z-index:300;
+  backdrop-filter:blur(20px);
+}
+.nav-i{max-width:1200px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 1rem}
+.nav-i::-webkit-scrollbar{display:none}
+.nb{
+  display:flex;align-items:center;gap:5px;
+  padding:.85rem 1rem;font-family:'Raleway',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:.5px;color:var(--muted);background:none;border:none;
+  border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;
+  margin-bottom:-1px;transition:color .2s,border-color .2s;text-transform:uppercase;
+}
+.nb:hover,.nb.on{color:var(--rose2);border-color:var(--rose)}
+.nb-em{font-size:15px}
+.login-nb{
+  margin-left:auto;display:flex;align-items:center;gap:5px;
+  padding:.85rem 1rem;font-family:'Raleway',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.5px;color:var(--gold);background:none;border:none;cursor:pointer;
+  white-space:nowrap;transition:color .2s;text-transform:uppercase;
+}
+.login-nb:hover{color:var(--gold2)}
+
+/* ══════════════════════════════
+   MAIN
+══════════════════════════════ */
+main{max-width:1200px;margin:0 auto;padding:2.5rem 1.2rem 5rem;position:relative;z-index:10}
+.tab{display:none}.tab.on{display:block}
+.sec-hdr{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,58,126,.2)}
+.sec-title{font-family:'Cinzel',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;color:var(--white)}
+.sec-title span{color:var(--rose2)}
+.sec-badge{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2.5px;padding:3px 12px;border-radius:20px;background:linear-gradient(90deg,var(--rose),var(--violet));color:#fff;flex-shrink:0;text-transform:uppercase}
+.sec-desc{font-size:13.5px;color:var(--muted);line-height:1.75;max-width:700px;margin-bottom:1.5rem}
+
+/* ══════════════════════════════
+   PALETTE SECTION
+══════════════════════════════ */
+.pal-cats{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.5rem}
+.pal-cat{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1px;
+  padding:7px 18px;border-radius:30px;border:1.5px solid rgba(255,255,255,.12);
+  background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;
+}
+.pal-cat:hover{border-color:var(--rose);color:var(--rose2)}
+.pal-cat.on{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:var(--glow-rose)}
+.pal-cat[data-p="metalicos"].on{background:linear-gradient(135deg,#c0b8d0,#d4af6a);border-color:#d4af6a;color:#1a1020;box-shadow:0 0 20px rgba(212,175,106,.4)}
+.pal-cat[data-p="pasteles"].on{background:linear-gradient(135deg,#ffd6e0,#e8ccff);border-color:#d4a0d0;color:#2d0028;box-shadow:0 0 20px rgba(232,204,255,.3)}
+.pal-cat[data-p="neones"].on{background:linear-gradient(135deg,#ff10f0,#39ff14);border-color:#ff10f0;color:#fff;box-shadow:0 0 20px rgba(255,16,240,.5)}
+.pal-cat[data-p="claros"].on{background:linear-gradient(135deg,#e8f4ff,#f0fff4);border-color:#a0c8d0;color:#0a2030}
+
+/* Main palette display */
+.palette-stage{
+  background:var(--card);border:1px solid var(--card-b);
+  border-radius:var(--r);overflow:hidden;margin-bottom:2rem;
+  backdrop-filter:blur(10px);
+}
+.pal-swatches{width:100%;height:200px;display:flex;cursor:pointer}
+.pal-sw{flex:1;position:relative;overflow:hidden;transition:flex .35s ease}
+.pal-sw:hover{flex:3}
+.pal-sw-info{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(0,0,0,.8),transparent);
+  padding:8px;text-align:center;
+  opacity:0;transition:opacity .2s;
+}
+.pal-sw:hover .pal-sw-info{opacity:1}
+.pal-sw-name{font-family:'JetBrains Mono',monospace;font-size:10px;color:#fff;font-weight:700}
+.pal-sw-hex{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,.7);margin-top:2px}
+.pal-stage-info{padding:1.4rem 1.5rem}
+.psi-title{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:.4rem}
+.psi-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:.9rem}
+.psi-hexes{display:flex;flex-wrap:wrap;gap:.5rem}
+.hex-chip{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;padding:5px 11px;cursor:pointer;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--white);
+  transition:background .15s,border-color .15s;
+}
+.hex-chip:hover{background:rgba(255,58,126,.15);border-color:var(--rose)}
+.hchip-dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.15)}
+
+/* Full palette grid */
+.full-pal-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;
+}
+.fpal-card{
+  background:var(--card);border:1px solid var(--card-b);
+  border-radius:18px;overflow:hidden;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.fpal-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,58,126,.12);border-color:rgba(255,58,126,.3)}
+.fpal-swatches{height:65px;display:flex}
+.fpal-sw{flex:1}
+.fpal-body{padding:.9rem 1rem}
+.fpal-cat{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:2px;color:var(--rose2);text-transform:uppercase;margin-bottom:.3rem}
+.fpal-name{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.3rem}
+.fpal-tip{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:.6rem}
+.fpal-tags{display:flex;flex-wrap:wrap;gap:4px}
+.ftag{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(255,58,126,.12);color:var(--rose2)}
+
+/* color copy area - big swatch row */
+.big-swatch-row{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));
+  gap:.5rem;margin-top:1.5rem;
+}
+.big-sw{
+  aspect-ratio:1;border-radius:12px;cursor:pointer;
+  position:relative;overflow:hidden;border:2px solid transparent;
+  transition:transform .15s,border-color .15s,box-shadow .15s;
+  display:flex;align-items:flex-end;
+}
+.big-sw:hover{transform:scale(1.06);border-color:rgba(255,255,255,.4);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.big-sw-txt{
+  font-family:'JetBrains Mono',monospace;font-size:9px;color:#fff;
+  background:rgba(0,0,0,.55);padding:3px 5px;width:100%;text-align:center;
+  transform:translateY(100%);transition:transform .2s;
+  font-weight:700;
+}
+.big-sw:hover .big-sw-txt{transform:translateY(0)}
+
+/* ══════════════════════════════
+   CODES SECTION
+══════════════════════════════ */
+.codes-deco{
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  border:1px solid rgba(255,58,126,.25);border-radius:24px;
+  padding:2rem 2rem 1.5rem;margin-bottom:2rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.codes-deco::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 50%,rgba(255,58,126,.12) 0,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 30%,rgba(157,78,221,.1) 0,transparent 60%);
+}
+.codes-deco-title{
+  font-family:'Cinzel',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:900;
+  background:linear-gradient(135deg,#fff 0%,var(--rose2) 35%,var(--gold) 60%,var(--violet2) 85%,#fff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:.5rem;position:relative;z-index:2;
+}
+.codes-deco-sub{font-size:13px;color:var(--muted);position:relative;z-index:2;margin-bottom:1rem}
+.live-chip{
+  display:inline-flex;align-items:center;gap:6px;position:relative;z-index:2;
+  background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);
+  border-radius:20px;padding:4px 14px;font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:700;color:#00e676;letter-spacing:1.5px;text-transform:uppercase;
+}
+/* sparkle field inside codes-deco */
+.spark-field{position:absolute;inset:0;pointer-events:none;z-index:1}
+.spk{position:absolute;font-size:1rem;animation:spkFloat ease-in-out infinite;color:var(--gold);opacity:.6}
+@keyframes spkFloat{0%,100%{opacity:0;transform:translateY(0) scale(.5)}50%{opacity:.8;transform:translateY(-18px) scale(1)}}
+
+.codes-tb{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.3rem;align-items:center}
+.c-search{
+  display:flex;align-items:center;gap:7px;
+  background:var(--card);border:1px solid var(--card-b);
+  border-radius:30px;padding:8px 16px;flex:1;min-width:180px;max-width:300px;
+  backdrop-filter:blur(10px);
+}
+.c-search input{border:none;outline:none;font-family:'Raleway',sans-serif;font-size:13px;color:var(--white);background:transparent;width:100%}
+.c-search input::placeholder{color:var(--muted)}
+.cf{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  padding:6px 14px;border-radius:20px;border:1.5px solid rgba(255,255,255,.1);
+  background:transparent;color:var(--muted);cursor:pointer;
+  transition:all .15s;letter-spacing:.5px;
+}
+.cf:hover{border-color:var(--rose);color:var(--rose2)}
+.cf.on{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:var(--glow-rose)}
+
+.codes-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:1rem}
+.codes-count b{color:var(--gold)}
+
+.codes-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:1rem;
+}
+.ccard{
+  background:var(--card);border:1.5px solid var(--card-b);
+  border-radius:18px;padding:1.1rem 1.2rem;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  animation:cIn .35s ease both;
+  backdrop-filter:blur(6px);
+}
+@keyframes cIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.ccard::after{content:'';position:absolute;top:0;left:0;width:2px;bottom:0;background:var(--rose);opacity:0;transition:opacity .2s}
+.ccard:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(255,58,126,.14);border-color:rgba(255,58,126,.35)}
+.ccard:hover::after{opacity:1}
+.ccard.hot{border-color:rgba(255,58,126,.4);box-shadow:0 0 20px rgba(255,58,126,.08)}
+.ccard.hot::after{opacity:1}
+.cc-star{position:absolute;top:10px;right:10px;font-size:9px;font-weight:800;font-family:'JetBrains Mono',monospace;background:linear-gradient(90deg,var(--gold),#ff9f00);color:#1a0a00;padding:2px 8px;border-radius:10px;letter-spacing:1px}
+.cc-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--violet2);text-transform:uppercase;margin-bottom:.5rem}
+.cc-code{
+  background:rgba(255,58,126,.08);border:1px solid rgba(255,58,126,.2);
+  border-radius:10px;padding:7px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  margin-bottom:.6rem;
+}
+.cc-code-txt{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:var(--rose2);letter-spacing:.5px;word-break:break-all}
+.cpbtn{
+  background:var(--rose);border:none;border-radius:7px;padding:4px 10px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:#fff;
+  cursor:pointer;flex-shrink:0;transition:background .15s,transform .1s;
+}
+.cpbtn:hover{background:var(--violet)}
+.cpbtn:active{transform:scale(.92)}
+.cpbtn.ok{background:#00c853}
+.cc-reward{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:.5rem}
+.cc-tags{display:flex;flex-wrap:wrap;gap:4px}
+.ct{font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px}
+.ct-r{background:rgba(255,58,126,.15);color:var(--rose2)}
+.ct-v{background:rgba(157,78,221,.15);color:var(--violet2)}
+.ct-g{background:rgba(255,209,102,.12);color:var(--gold)}
+.ct-c{background:rgba(0,245,212,.1);color:var(--cyan)}
+
+/* ══════════════════════════════
+   THEMES & WIN STRATEGIES
+══════════════════════════════ */
+.themes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem}
+.tcard{
+  background:var(--card);border:1.5px solid var(--card-b);
+  border-radius:20px;overflow:hidden;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,58,126,.15);border-color:rgba(255,58,126,.3)}
+.tc-banner{
+  height:110px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.tc-emoji{font-size:3.5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));position:relative;z-index:2}
+.tc-banner-glow{position:absolute;inset:0;opacity:.3;background:inherit}
+.tc-body{padding:1.1rem}
+.tc-name{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.4rem}
+.tc-stars{color:var(--gold);font-size:12px;margin-bottom:.4rem}
+.tc-diff{display:inline-block;font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;padding:2px 8px;border-radius:10px;margin-bottom:.5rem;letter-spacing:1px}
+.diff-easy{background:rgba(0,230,118,.15);color:#00e676}
+.diff-med{background:rgba(255,209,102,.15);color:var(--gold)}
+.diff-hard{background:rgba(255,58,126,.15);color:var(--rose2)}
+.tc-strategy{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:.7rem}
+.tc-tips{display:flex;flex-direction:column;gap:.35rem}
+.tc-tip{font-size:11.5px;color:var(--muted);display:flex;gap:.4rem;line-height:1.4}
+.tc-tip::before{content:'→';color:var(--rose2);flex-shrink:0}
+.tc-pals{display:flex;gap:5px;margin-top:.7rem;flex-wrap:wrap}
+.tc-pal{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.15);cursor:pointer;transition:transform .15s}
+.tc-pal:hover{transform:scale(1.25)}
+
+/* ══════════════════════════════
+   WIKI
+══════════════════════════════ */
+.wiki-layout{display:grid;grid-template-columns:220px 1fr;gap:1.5rem;align-items:start}
+@media(max-width:760px){.wiki-layout{grid-template-columns:1fr}}
+.wiki-nav{background:var(--card);border:1px solid var(--card-b);border-radius:18px;padding:1rem;position:sticky;top:80px;backdrop-filter:blur(10px)}
+.wiki-nav-title{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--rose2);text-transform:uppercase;margin-bottom:.7rem;padding-bottom:.5rem;border-bottom:1px solid rgba(255,58,126,.15)}
+.wn-btn{display:block;width:100%;text-align:left;background:none;border:none;padding:7px 10px;border-radius:10px;font-family:'Raleway',sans-serif;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .15s;margin-bottom:2px}
+.wn-btn:hover,.wn-btn.on{background:rgba(255,58,126,.1);color:var(--rose2)}
+.wiki-content{}
+.wiki-page{display:none}.wiki-page.on{display:block}
+.wp-title{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;color:var(--white);margin-bottom:.4rem}
+.wp-sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+/* passes */
+.passes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.pass-card{
+  background:var(--card);border:1.5px solid var(--card-b);
+  border-radius:18px;padding:1.2rem;
+  transition:transform .2s,border-color .2s;
+  position:relative;overflow:hidden;
+}
+.pass-card::before{content:'';position:absolute;top:-30px;right:-30px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(255,58,126,.08),transparent 70%)}
+.pass-card:hover{transform:translateY(-3px);border-color:rgba(255,58,126,.35)}
+.pass-card.premium{border-color:rgba(255,209,102,.4);box-shadow:0 0 20px rgba(255,209,102,.1)}
+.pass-icon{font-size:2.2rem;margin-bottom:.5rem;display:block}
+.pass-name{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.3rem}
+.pass-price{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:.4rem}
+.pass-perks{font-size:12px;color:var(--muted);line-height:1.75}
+/* combos */
+.combo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+.combo-card{
+  background:var(--card);border:1.5px solid var(--card-b);
+  border-radius:18px;overflow:hidden;
+  transition:transform .2s,border-color .2s;
+}
+.combo-card:hover{transform:translateY(-3px);border-color:rgba(157,78,221,.4)}
+.combo-banner{
+  height:8px;
+}
+.combo-body{padding:1rem 1.1rem}
+.combo-rank{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:.3rem}
+.combo-name{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.4rem}
+.combo-parts{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.7rem}
+.cpart{display:flex;align-items:center;gap:.5rem;font-size:12px;color:var(--muted)}
+.cpart-icon{width:18px;flex-shrink:0;text-align:center}
+.combo-tip{font-size:11.5px;color:var(--violet2);font-style:italic;line-height:1.5}
+.combo-pal{display:flex;gap:4px;margin-top:.5rem}
+.cp-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.1)}
+
+/* ══════════════════════════════
+   AI SUPPORT
+══════════════════════════════ */
+.ai-layout{display:grid;grid-template-columns:260px 1fr;gap:1.5rem;align-items:start}
+@media(max-width:760px){.ai-layout{grid-template-columns:1fr}}
+.ai-side{background:var(--card);border:1px solid var(--card-b);border-radius:20px;padding:1.3rem;backdrop-filter:blur(10px)}
+.ai-orb-wrap{text-align:center;padding:.6rem 0 1rem}
+.ai-orb{
+  width:70px;height:70px;border-radius:50%;
+  background:conic-gradient(var(--rose),var(--violet),var(--cyan),var(--rose));
+  margin:0 auto .7rem;
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  animation:orbSpin 8s linear infinite,orbGlow 3s ease-in-out infinite alternate;
+  box-shadow:0 0 40px rgba(255,58,126,.4);
+}
+@keyframes orbSpin{to{filter:hue-rotate(360deg)}}
+@keyframes orbGlow{from{box-shadow:0 0 20px rgba(255,58,126,.3)}to{box-shadow:0 0 50px rgba(255,58,126,.7)}}
+.ai-name{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:2px}
+.ai-status{font-size:10px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px}
+.ai-caps{margin-top:1rem}
+.ai-caps-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--rose2);text-transform:uppercase;margin-bottom:.6rem}
+.qa-btn{
+  display:block;width:100%;text-align:left;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:7px 10px;
+  font-family:'Raleway',sans-serif;font-size:11.5px;font-weight:600;
+  color:rgba(255,255,255,.7);cursor:pointer;margin-bottom:5px;
+  transition:all .15s;
+}
+.qa-btn:hover{background:rgba(255,58,126,.12);border-color:rgba(255,58,126,.3);color:#fff}
+/* chat window */
+.chat-win{
+  background:var(--bg2);border:1.5px solid rgba(255,58,126,.2);
+  border-radius:22px;display:flex;flex-direction:column;height:540px;
+  backdrop-filter:blur(10px);overflow:hidden;
+}
+.cw-hdr{
+  background:linear-gradient(90deg,var(--rose),var(--violet));
+  padding:.85rem 1.3rem;display:flex;align-items:center;gap:.7rem;
+}
+.cwh-dot{width:9px;height:9px;background:#00e676;border-radius:50%;animation:ldp 1.4s infinite}
+.cwh-info{}
+.cwh-name{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:#fff}
+.cwh-sub{font-size:10px;color:rgba(255,255,255,.65);margin-top:1px}
+.cw-msgs{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.65rem;scroll-behavior:smooth}
+.cw-msgs::-webkit-scrollbar{width:3px}
+.cw-msgs::-webkit-scrollbar-thumb{background:var(--rose);border-radius:3px}
+.cm{max-width:85%;padding:.7rem 1rem;border-radius:16px;font-size:12.5px;line-height:1.6;animation:cmIn .25s ease}
+@keyframes cmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cm.bot{background:rgba(157,78,221,.12);border:1px solid rgba(157,78,221,.25);border-bottom-left-radius:4px;align-self:flex-start;color:var(--white)}
+.cm.usr{background:linear-gradient(135deg,var(--rose),var(--rose-d,#c43060));color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.cm.typing{display:flex;gap:5px;align-items:center;padding:.8rem 1rem}
+.td{width:7px;height:7px;background:var(--violet2);border-radius:50%;animation:tdB .8s ease-in-out infinite}
+.td:nth-child(2){animation-delay:.15s}.td:nth-child(3){animation-delay:.3s}
+@keyframes tdB{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.cw-inp-row{padding:.7rem .9rem;border-top:1px solid rgba(255,58,126,.15);display:flex;gap:.5rem;align-items:center;background:rgba(0,0,0,.2)}
+.cw-inp{
+  flex:1;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);
+  border-radius:30px;padding:9px 16px;
+  font-family:'Raleway',sans-serif;font-size:13px;color:var(--white);
+  outline:none;transition:border-color .2s;
+}
+.cw-inp::placeholder{color:var(--muted)}
+.cw-inp:focus{border-color:var(--rose)}
+.cw-send{
+  width:38px;height:38px;border-radius:50%;border:none;
+  background:conic-gradient(var(--rose),var(--violet),var(--cyan),var(--rose));
+  color:#fff;font-size:14px;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .15s,box-shadow .15s;
+  animation:sendSpin 8s linear infinite;
+}
+@keyframes sendSpin{to{filter:hue-rotate(360deg)}}
+.cw-send:hover{transform:scale(1.12);box-shadow:var(--glow-rose)}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  border-top:1px solid rgba(255,58,126,.15);
+  text-align:center;padding:2.5rem 1.5rem;
+  position:relative;z-index:10;
+}
+.ft-logo{font-family:'Cinzel',serif;font-size:1.5rem;font-weight:900;background:linear-gradient(90deg,var(--rose2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block;margin-bottom:.4rem}
+footer p{font-size:12px;color:rgba(255,255,255,.3);line-height:2}
+footer a{color:var(--rose2);text-decoration:none}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:600px){
+  .codes-grid{grid-template-columns:1fr}
+  .full-pal-grid{grid-template-columns:1fr}
+  .themes-grid{grid-template-columns:1fr}
+  .passes-grid{grid-template-columns:1fr 1fr}
+  .combo-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── BG FX ── -->
+<div class="aurora">
+  <div class="aurora-band" style="width:600px;height:400px;top:-100px;left:-200px;background:radial-gradient(circle,rgba(255,58,126,.25),transparent 70%);animation-duration:8s;animation-delay:0s"></div>
+  <div class="aurora-band" style="width:700px;height:500px;top:200px;right:-300px;background:radial-gradient(circle,rgba(157,78,221,.2),transparent 70%);animation-duration:10s;animation-delay:2s"></div>
+  <div class="aurora-band" style="width:500px;height:400px;bottom:-100px;left:30%;background:radial-gradient(circle,rgba(0,245,212,.12),transparent 70%);animation-duration:12s;animation-delay:4s"></div>
+</div>
+<div id="particles"></div>
+<div id="DVcursor"></div>
+<div id="DVring"></div>
+<div class="toast" id="toast">✦ Copiado</div>
+
+<!-- ── LOGIN MODAL ── -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()" title="Cerrar">✕</button>
+    <div class="modal-logo">DressViaStar</div>
+    <p class="modal-sub">Inicia sesión para acceder a tu experiencia completa</p>
+    <button class="google-btn" onclick="loginGoogle()">
+      <div class="g-icon">G</div>
+      Continuar con Google
+    </button>
+    <div class="modal-or">— O INGRESA TUS DATOS —</div>
+    <input type="email" class="modal-input" id="loginEmail" placeholder="Correo electrónico">
+    <input type="password" class="modal-input" id="loginPass" placeholder="Contraseña">
+    <button class="modal-login-btn" onclick="loginUser()">✦ Entrar a DressViaStar</button>
+    <p class="modal-terms">Al continuar aceptas los términos de DressViaStar.<br>Página fan-made · No afiliada a Roblox Corporation.</p>
+  </div>
+</div>
+
+<!-- user pill (shows after login) -->
+<div class="user-pill" id="userPill" onclick="logOut()">
+  <div class="up-av">✦</div>
+  <span id="userPillName">Usuario</span>
+  <span style="font-size:9px;color:var(--muted)">·Salir</span>
+</div>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="hdr-gradient"></div>
+  <div class="ticker">
+    <div class="ticker-t" id="tkT">
+      <span>✦ LNY</span><span>LIONDANCER ✦</span><span>KATSEYE ✦</span><span>FACECARD ✦</span>
+      <span>BADDIE4LIFE ✦</span><span>2026BADDIES ✦</span><span>ELPHABA ✦</span><span>GLINDA ✦</span>
+      <span>TEKKYOOZ ✦</span><span>LEAHASHE ✦</span><span>VANILLAMACE ✦</span><span>D1ORST4R ✦</span>
+      <span>M3RM4ID ✦</span><span>PIXIIUWU ✦</span><span>UMOYAE ✦</span><span>ELLA ✦</span>
+      <span>✦ LNY</span><span>LIONDANCER ✦</span><span>KATSEYE ✦</span><span>FACECARD ✦</span>
+      <span>BADDIE4LIFE ✦</span><span>2026BADDIES ✦</span><span>ELPHABA ✦</span><span>GLINDA ✦</span>
+      <span>TEKKYOOZ ✦</span><span>LEAHASHE ✦</span><span>VANILLAMACE ✦</span><span>D1ORST4R ✦</span>
+      <span>M3RM4ID ✦</span><span>PIXIIUWU ✦</span><span>UMOYAE ✦</span><span>ELLA ✦</span>
+    </div>
+  </div>
+  <div class="hero">
+    <span class="hero-crown">✦</span>
+    <div class="hero-logo">DressViaStar</div>
+    <div class="hero-via">La Experiencia Definitiva de DTI</div>
+    <p class="hero-tagline">✦ <span>Tu eres un ViaStars</span> — no te pierdas la experiencia ✦</p>
+    <div class="creator-badge">Creado por LucianoViastar</div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-n" id="codeCounter">41</span><span class="hstat-l">Códigos activos</span></div>
+      <div class="hstat"><span class="hstat-n">12</span><span class="hstat-l">Temas estratégicos</span></div>
+      <div class="hstat"><span class="hstat-n" style="color:var(--cyan)"><span class="ldot"></span>Live</span><span class="hstat-l">Jun 2026</span></div>
+      <div class="hstat"><span class="hstat-n" style="color:var(--violet2)">∞</span><span class="hstat-l">Paletas de color</span></div>
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</header>
+
+<!-- ── NAV ── -->
+<nav class="site-nav">
+  <div class="nav-i">
+    <button class="nb on" onclick="gotoTab('paletas',this)"><span class="nb-em">🎨</span>Paletas</button>
+    <button class="nb" onclick="gotoTab('codigos',this)"><span class="nb-em">🎁</span>Códigos</button>
+    <button class="nb" onclick="gotoTab('temas',this)"><span class="nb-em">🏆</span>Temas & Estrategia</button>
+    <button class="nb" onclick="gotoTab('wiki',this)"><span class="nb-em">📖</span>Wiki DTI</button>
+    <button class="nb" onclick="gotoTab('soporte',this)"><span class="nb-em">🤖</span>Soporte IA</button>
+    <button class="login-nb" id="loginNavBtn" onclick="openModal()">⬡ Iniciar sesión</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════ PALETAS ══════════ -->
+<section class="tab on" id="tab-paletas">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Paletas de <span>Color</span></h2>
+    <span class="sec-badge">🎨 Copia cualquier tono</span>
+  </div>
+  <p class="sec-desc">Elige una categoría para explorar las paletas. Haz clic en cualquier color o hexadecimal para copiarlo al portapapeles al instante. ¡Úsalos en tu avatar o diseños!</p>
+
+  <div class="pal-cats" id="palCats">
+    <button class="pal-cat on" data-p="metalicos" onclick="setPal('metalicos',this)">✦ Metálicos</button>
+    <button class="pal-cat" data-p="pasteles" onclick="setPal('pasteles',this)">🌸 Pasteles</button>
+    <button class="pal-cat" data-p="neones" onclick="setPal('neones',this)">⚡ Neones</button>
+    <button class="pal-cat" data-p="claros" onclick="setPal('claros',this)">🕊️ Claros</button>
+    <button class="pal-cat" data-p="oscuros" onclick="setPal('oscuros',this)">🖤 Oscuros</button>
+    <button class="pal-cat" data-p="tierra" onclick="setPal('tierra',this)">🌿 Tierra</button>
+  </div>
+
+  <!-- big stage -->
+  <div class="palette-stage" id="palStage">
+    <div class="pal-swatches" id="palSwatches"></div>
+    <div class="pal-stage-info" id="palStageInfo"></div>
+  </div>
+
+  <!-- all colors copyable grid -->
+  <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--white);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem">
+    Todos los tonos — <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--rose2)">click para copiar</span>
+  </h3>
+  <div class="big-swatch-row" id="bigSwatchRow"></div>
+
+  <!-- full palette advisor -->
+  <h3 style="font-family:'Cinzel',serif;font-size:1.3rem;color:var(--white);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.7rem">
+    Guía de paletas para DTI
+    <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);font-weight:400">por categoría de tema</span>
+  </h3>
+  <div class="full-pal-grid" id="fullPalGrid"></div>
+</section>
+
+<!-- ══════════ CÓDIGOS ══════════ -->
+<section class="tab" id="tab-codigos">
+  <div class="codes-deco">
+    <div class="spark-field" id="sparkField"></div>
+    <div class="codes-deco-title">Códigos DTI<br>Junio 2026</div>
+    <p class="codes-deco-sub">Todos verificados · Activos ahora · 41 códigos disponibles</p>
+    <div class="live-chip"><span class="ldot"></span> Live Verified · Jun 4, 2026</div>
+  </div>
+
+  <div class="codes-tb">
+    <div class="c-search">
+      <span style="color:var(--muted);font-size:15px">⌕</span>
+      <input type="text" id="cSearch" placeholder="Buscar código o recompensa..." oninput="renderCodes()">
+    </div>
+    <button class="cf on" onclick="setCF('all',this)">Todos</button>
+    <button class="cf" onclick="setCF('top',this)">⭐ Top</button>
+    <button class="cf" onclick="setCF('collab',this)">🎬 Collab</button>
+    <button class="cf" onclick="setCF('creator',this)">👤 Creator</button>
+    <button class="cf" onclick="setCF('event',this)">🎉 Evento</button>
+  </div>
+  <div class="codes-count">Mostrando <b id="cCount">41</b> códigos activos</div>
+  <div class="codes-grid" id="codesGrid"></div>
+
+  <div style="margin-top:2rem;background:var(--card);border:1px solid rgba(255,58,126,.15);border-radius:16px;padding:1.2rem">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--rose2);margin-bottom:.8rem">CÓMO CANJEAR EN DTI</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.7rem">
+      <div style="background:rgba(255,58,126,.07);border-radius:12px;padding:.8rem">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:var(--rose2);margin-bottom:.3rem">01</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--white);margin-bottom:.2rem">Abre DTI</div>
+        <div style="font-size:11.5px;color:var(--muted)">Entra al juego en Roblox. Ve a la fase de vestido o intermedio.</div>
+      </div>
+      <div style="background:rgba(157,78,221,.07);border-radius:12px;padding:.8rem">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:var(--violet2);margin-bottom:.3rem">02</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--white);margin-bottom:.2rem">Botón ✳ izquierda</div>
+        <div style="font-size:11.5px;color:var(--muted)">Toca el botón con asteriscos/bolso en el lado izquierdo.</div>
+      </div>
+      <div style="background:rgba(0,245,212,.06);border-radius:12px;padding:.8rem">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:var(--cyan);margin-bottom:.3rem">03</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--white);margin-bottom:.2rem">Pega en MAYÚS</div>
+        <div style="font-size:11.5px;color:var(--muted)">Pega el código exacto. Son sensibles a mayúsculas.</div>
+      </div>
+      <div style="background:rgba(255,209,102,.07);border-radius:12px;padding:.8rem">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:var(--gold);margin-bottom:.3rem">04</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--white);margin-bottom:.2rem">✓ Canjea</div>
+        <div style="font-size:11.5px;color:var(--muted)">Pulsa el checkmark y recibirás la recompensa al instante.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TEMAS ══════════ -->
+<section class="tab" id="tab-temas">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Temas & <span>Estrategia</span></h2>
+    <span class="sec-badge">🏆 Ganar repetidamente</span>
+  </div>
+  <p class="sec-desc">Guía completa para dominar cada tema. Aprende la paleta correcta, los ítems clave y las estrategias de los mejores jugadores para conseguir 5 estrellas consistentemente.</p>
+  <div class="themes-grid" id="themesGrid"></div>
+</section>
+
+<!-- ══════════ WIKI ══════════ -->
+<section class="tab" id="tab-wiki">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Wiki <span>DTI</span></h2>
+    <span class="sec-badge">📖 Guía completa</span>
+  </div>
+  <div class="wiki-layout">
+    <div class="wiki-nav">
+      <div class="wiki-nav-title">Secciones Wiki</div>
+      <button class="wn-btn on" onclick="showWikiPage('pases',this)">💎 Pases de DTI</button>
+      <button class="wn-btn" onclick="showWikiPage('combos',this)">✨ Combos Top</button>
+      <button class="wn-btn" onclick="showWikiPage('cabello',this)">💇 Cabello + Ropa</button>
+      <button class="wn-btn" onclick="showWikiPage('accesorios',this)">👜 Accesorios</button>
+      <button class="wn-btn" onclick="showWikiPage('puntuacion',this)">⭐ Sistema de puntos</button>
+    </div>
+    <div class="wiki-content">
+      <!-- PASES -->
+      <div class="wiki-page on" id="wp-pases">
+        <div class="wp-title">Pases de DTI</div>
+        <p class="wp-sub">Los Game Passes de Dress to Impress desbloquean funciones exclusivas y cosméticos premium. Aquí está todo lo que necesitas saber antes de comprar.</p>
+        <div class="passes-grid" id="passesGrid"></div>
+      </div>
+      <!-- COMBOS -->
+      <div class="wiki-page" id="wp-combos">
+        <div class="wp-title">Combos Top — Outfits ganadores</div>
+        <p class="wp-sub">Los mejores conjuntos de ropa, cabello y accesorios probados en partidas reales. Estos combos maximizan tu puntuación en los temas más frecuentes.</p>
+        <div class="combo-grid" id="comboGrid"></div>
+      </div>
+      <!-- CABELLO -->
+      <div class="wiki-page" id="wp-cabello">
+        <div class="wp-title">Cabello + Ropa: Guía de combinaciones</div>
+        <p class="wp-sub">El cabello es uno de los elementos que más impacta en la puntuación. Aquí están las combinaciones más efectivas por tipo de tema.</p>
+        <div id="hairGuide"></div>
+      </div>
+      <!-- ACCESORIOS -->
+      <div class="wiki-page" id="wp-accesorios">
+        <div class="wp-title">Guía de Accesorios</div>
+        <p class="wp-sub">Los accesorios correctos pueden elevar un outfit de 3 a 5 estrellas. Aprende cuándo y cómo usarlos estratégicamente.</p>
+        <div id="accGuide"></div>
+      </div>
+      <!-- PUNTUACION -->
+      <div class="wiki-page" id="wp-puntuacion">
+        <div class="wp-title">Sistema de Puntuación DTI</div>
+        <p class="wp-sub">Entender cómo se calculan los puntos es la clave para ganar consistentemente. Aquí está todo el desglose.</p>
+        <div id="scoreGuide"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SOPORTE IA ══════════ -->
+<section class="tab" id="tab-soporte">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Soporte <span>IA Avanzado</span></h2>
+    <span class="sec-badge">🤖 ViaBot — Powered by Claude</span>
+  </div>
+  <p class="sec-desc">ViaBot conoce todo sobre DTI: códigos activos, paletas, estrategias, pases, combos de cabello y ropa, sistema de puntuación, temas difíciles y mucho más. Pregunta lo que quieras.</p>
+  <div class="ai-layout">
+    <div class="ai-side">
+      <div class="ai-orb-wrap">
+        <div class="ai-orb">✦</div>
+        <div class="ai-name">ViaBot</div>
+        <div class="ai-status"><span class="ldot"></span> Online 24/7 — DressViaStar</div>
+      </div>
+      <div class="ai-caps">
+        <div class="ai-caps-lbl">Preguntas rápidas</div>
+        <button class="qa-btn" onclick="qaAsk('¿Cuáles son todos los códigos activos de DTI en junio 2026?')">🎁 Códigos activos junio 2026</button>
+        <button class="qa-btn" onclick="qaAsk('Dame la mejor paleta de colores metálicos para DTI con los hexadecimales')">🪞 Paleta metálicos + hex</button>
+        <button class="qa-btn" onclick="qaAsk('¿Cuál es la mejor estrategia para ganar en el tema Princesa en DTI?')">👸 Estrategia tema Princesa</button>
+        <button class="qa-btn" onclick="qaAsk('Explícame los Game Passes de Dress to Impress y cuáles valen la pena')">💎 Pases — ¿cuáles comprar?</button>
+        <button class="qa-btn" onclick="qaAsk('Dame los mejores combos de cabello y ropa para DTI por tema')">💇 Combos cabello + ropa</button>
+        <button class="qa-btn" onclick="qaAsk('¿Cómo funciona el sistema de puntuación en Dress to Impress?')">⭐ Sistema de puntos</button>
+        <button class="qa-btn" onclick="qaAsk('¿Qué colores neones funcionan mejor en DTI y cómo combinarlos?')">⚡ Neones en DTI</button>
+        <button class="qa-btn" onclick="qaAsk('Tips avanzados para conseguir 5 estrellas en cualquier tema de DTI')">🏆 Tips avanzados 5⭐</button>
+      </div>
+    </div>
+    <div class="chat-win">
+      <div class="cw-hdr">
+        <div class="cwh-dot"></div>
+        <div class="cwh-info">
+          <div class="cwh-name">ViaBot — DressViaStar ✦</div>
+          <div class="cwh-sub">IA especializada en DTI · Paletas · Códigos · Estrategia · Wiki</div>
+        </div>
+      </div>
+      <div class="cw-msgs" id="cwMsgs">
+        <div class="cm bot">✦ ¡Hola, ViaStars! Soy <strong>ViaBot</strong>, la IA de <strong>DressViaStar</strong> creada por LucianoViastar. Conozco todos los códigos activos de junio 2026, paletas de colores con hexadecimales, estrategias para ganar en cada tema, los Game Passes de DTI, combos de cabello + ropa, el sistema de puntuación y mucho más. ¿Qué quieres aprender hoy? ✨</div>
+      </div>
+      <div class="cw-inp-row">
+        <input class="cw-inp" id="chatInput" type="text" placeholder="Pregúntale todo a ViaBot... ✦" onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="cw-send" onclick="sendChat()">➤</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ft-logo">DressViaStar ✦</div>
+  <p>Creado con 💖 por <strong style="color:var(--rose2)">LucianoViastar</strong> · Tu eres un ViaStars — no te pierdas la experiencia</p>
+  <p>Página fan-made no oficial · No afiliada a Roblox Corporation ni a los creadores de DTI</p>
+  <p>Códigos verificados: <a href="https://rocodes.gg/codes/dress-to-impress" target="_blank">RoCodes.gg</a> · Junio 4, 2026</p>
+</footer>
+
+<script>
+/* ════════════ CURSOR ════════════ */
+const cur=document.getElementById('DVcursor'),ring=document.getElementById('DVring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},90);
+});
+document.addEventListener('mousedown',()=>cur.style.transform='translate(-50%,-50%) scale(2)');
+document.addEventListener('mouseup',()=>cur.style.transform='translate(-50%,-50%) scale(1)');
+
+/* ════════════ PARTICLES ════════════ */
+const ptc=document.getElementById('particles');
+const ptColors=['rgba(255,58,126,.6)','rgba(157,78,221,.5)','rgba(0,245,212,.4)','rgba(255,209,102,.5)'];
+for(let i=0;i<40;i++){
+  const p=document.createElement('div');p.className='pt';
+  const sz=2+Math.random()*4;
+  p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;background:${ptColors[Math.floor(Math.random()*ptColors.length)]};animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s`;
+  ptc.appendChild(p);
+}
+
+/* ════════════ TOAST ════════════ */
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+
+/* ════════════ NAV ════════════ */
+function gotoTab(id,btn){
+  document.querySelectorAll('.tab').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  if(btn)btn.classList.add('on');
+  window.scrollTo({top:document.querySelector('.site-nav').offsetTop-5,behavior:'smooth'});
+}
+document.querySelectorAll('.nb').forEach(btn=>btn.addEventListener('click',function(){
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  this.classList.add('on');
+}));
+
+/* ════════════ LOGIN ════════════ */
+function openModal(){document.getElementById('loginModal').style.display='flex'}
+function closeModal(){document.getElementById('loginModal').style.display='none'}
+function loginGoogle(){doLogin('ViaStars Google')}
+function loginUser(){
+  const e=document.getElementById('loginEmail').value.trim()||'ViaStars';
+  const name=e.split('@')[0]||'ViaStars';
+  doLogin(name);
+}
+function doLogin(name){
+  closeModal();
+  const pill=document.getElementById('userPill');
+  document.getElementById('userPillName').textContent=name;
+  pill.style.display='flex';
+  document.getElementById('loginNavBtn').textContent='⬡ '+name;
+  showToast('✦ Bienvenida, '+name+'! Eres una ViaStars 💖');
+}
+function logOut(){
+  document.getElementById('userPill').style.display='none';
+  document.getElementById('loginNavBtn').textContent='⬡ Iniciar sesión';
+  document.getElementById('loginNavBtn').onclick=openModal;
+  showToast('Sesión cerrada — ¡hasta pronto, ViaStars! ✦');
+}
+// show modal after 1.5s if not logged in
+setTimeout(()=>{if(document.getElementById('userPill').style.display!=='flex')openModal();},1500);
+
+/* ════════════ PALETTE DATA ════════════ */
+const PALS={
+  metalicos:{
+    name:"Metálicos",
+    desc:"Sofisticación, brillo y dramatismo. Los metálicos transforman cualquier outfit. Usa plata con tonos fríos (azul, lila) y oro con tonos cálidos (crema, terracota). Nunca mezcles plata y oro en el mismo look.",
+    theme:"Prom, Gala, Lujo, Futurista",
+    swatches:[
+      {hex:"#F0EEF8",name:"Platino"},
+      {hex:"#D4D0E0",name:"Plata clara"},
+      {hex:"#A8B0C0",name:"Plata media"},
+      {hex:"#788090",name:"Acero"},
+      {hex:"#FFE599",name:"Oro claro"},
+      {hex:"#D4AF6A",name:"Oro medio"},
+      {hex:"#B08040",name:"Oro oscuro"},
+      {hex:"#C87848",name:"Cobre"},
+      {hex:"#904040",name:"Bronce rojo"},
+      {hex:"#E8D0B8",name:"Champagne"},
+    ]
+  },
+  pasteles:{
+    name:"Pasteles",
+    desc:"Suaves, románticos y versátiles. Los pasteles funcionan en casi cualquier tema. Combina máximo 3 pasteles por outfit y usa uno como dominante. Con un acento oscuro pequeño aumentas el contraste.",
+    theme:"Princesa, Kawaii, Lolita, Cottagecore, Primavera",
+    swatches:[
+      {hex:"#FFD6E0",name:"Rosa pastel"},
+      {hex:"#FFBCD8",name:"Rosa chicle"},
+      {hex:"#FFE8CC",name:"Melocotón"},
+      {hex:"#FFF3CC",name:"Amarillo pastel"},
+      {hex:"#D4EDDA",name:"Menta"},
+      {hex:"#CCE5FF",name:"Azul bebé"},
+      {hex:"#E8CCFF",name:"Lila suave"},
+      {hex:"#F4D0E8",name:"Malva"},
+      {hex:"#C8F0E8",name:"Aqua pastel"},
+      {hex:"#FFD0C0",name:"Salmón claro"},
+    ]
+  },
+  neones:{
+    name:"Neones",
+    desc:"Energía extrema y presencia visual máxima. Los neones dominan en temas futuristas, cyberpunk y festivos. Úsalos sobre fondo negro o muy oscuro para máximo impacto. Un solo neón dominante por outfit.",
+    theme:"Cybergoth, Cyberpunk, Rave, Futurista, 1980s",
+    swatches:[
+      {hex:"#FF10F0",name:"Neón rosa"},
+      {hex:"#FF3A7E",name:"Neón frambuesa"},
+      {hex:"#39FF14",name:"Neón verde"},
+      {hex:"#00F5D4",name:"Neón cyan"},
+      {hex:"#00D4FF",name:"Neón azul"},
+      {hex:"#FFFF00",name:"Neón amarillo"},
+      {hex:"#FF6600",name:"Neón naranja"},
+      {hex:"#BF00FF",name:"Neón violeta"},
+      {hex:"#FF0066",name:"Neón rojo rosa"},
+      {hex:"#00FF88",name:"Neón menta"},
+    ]
+  },
+  claros:{
+    name:"Claros & Blancos",
+    desc:"Etéreos y luminosos. Los tonos claros crean looks de alta costura. La clave es la textura y las capas — un outfit monocromo blanco sin texturas se ve vacío. Añade brillos, perlas o plumas.",
+    theme:"Boda, Ángel, Hada, Invierno, Minimalismo",
+    swatches:[
+      {hex:"#FDFCFF",name:"Blanco puro"},
+      {hex:"#F5F0FA",name:"Blanco lilas"},
+      {hex:"#EFF4FF",name:"Blanco azul"},
+      {hex:"#F0FFF4",name:"Blanco mint"},
+      {hex:"#FFFEF0",name:"Crema cálida"},
+      {hex:"#F8F0E8",name:"Pergamino"},
+      {hex:"#E8F8FF",name:"Hielo"},
+      {hex:"#FFF0F8",name:"Blanco rosa"},
+      {hex:"#F0F0E8",name:"Marfil"},
+      {hex:"#E0F0F8",name:"Celeste pálido"},
+    ]
+  },
+  oscuros:{
+    name:"Oscuros & Dramáticos",
+    desc:"Power dressing máximo. Los tonos oscuros crean impacto y autoridad visual. Úsalos en temas donde el contraste es clave. Un acento brillante (dorado, rosa, neón) rompe la monotonía perfectamente.",
+    theme:"Dark Academia, Gothic, Punk, Noir, Misterio",
+    swatches:[
+      {hex:"#1C1018",name:"Negro tinta"},
+      {hex:"#2D0838",name:"Violeta oscuro"},
+      {hex:"#1A0A30",name:"Índigo noche"},
+      {hex:"#300A1A",name:"Burdeos negro"},
+      {hex:"#0A1A20",name:"Azul marino"},
+      {hex:"#1A1008",name:"Marrón tierra"},
+      {hex:"#280828",name:"Ciruela oscura"},
+      {hex:"#402020",name:"Granate"},
+      {hex:"#103018",name:"Bosque"},
+      {hex:"#202030",name:"Gris pizarra"},
+    ]
+  },
+  tierra:{
+    name:"Tonos Tierra",
+    desc:"Cálidos, auténticos y atemporales. Los tonos tierra funcionan perfectamente en temas naturales, vaqueros y vintage. Combínalos con blanco crema o beige como base y añade un acento cálido.",
+    theme:"Wild West, Boho, Otoño, Cottagecore, Safari",
+    swatches:[
+      {hex:"#D4956A",name:"Terracota"},
+      {hex:"#C47848",name:"Arcilla"},
+      {hex:"#B09060",name:"Camel"},
+      {hex:"#A07848",name:"Café"},
+      {hex:"#E8C898",name:"Trigo"},
+      {hex:"#C8A870",name:"Arena"},
+      {hex:"#909060",name:"Oliva"},
+      {hex:"#706048",name:"Cuero"},
+      {hex:"#D8B890",name:"Melocotón tierra"},
+      {hex:"#585038",name:"Musgo"},
+    ]
+  }
+};
+
+let curPal='metalicos';
+function setPal(id,btn){
+  curPal=id;
+  document.querySelectorAll('.pal-cat').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderPal();
+}
+function renderPal(){
+  const p=PALS[curPal];
+  // swatches bar
+  const sw=document.getElementById('palSwatches');
+  sw.innerHTML='';
+  p.swatches.forEach(s=>{
+    const d=document.createElement('div');d.className='pal-sw';
+    d.style.background=s.hex;
+    d.innerHTML=`<div class="pal-sw-info"><div class="pal-sw-name">${s.name}</div><div class="pal-sw-hex">${s.hex}</div></div>`;
+    d.onclick=()=>{navigator.clipboard.writeText(s.hex).catch(()=>{});showToast('🎨 '+s.hex+' — '+s.name+' copiado')};
+    sw.appendChild(d);
+  });
+  // info
+  document.getElementById('palStageInfo').innerHTML=`
+    <div class="psi-title">${p.name}</div>
+    <div class="psi-desc">${p.desc}</div>
+    <div style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--violet2);margin-bottom:.7rem">TEMAS: ${p.theme}</div>
+    <div class="psi-hexes">${p.swatches.map(s=>`<div class="hex-chip" onclick="navigator.clipboard.writeText('${s.hex}').catch(()=>{});showToast('🎨 ${s.hex} copiado')"><div class="hchip-dot" style="background:${s.hex}"></div>${s.hex}</div>`).join('')}</div>`;
+  // big swatch row
+  const bsr=document.getElementById('bigSwatchRow');
+  bsr.innerHTML='';
+  p.swatches.forEach(s=>{
+    const d=document.createElement('div');d.className='big-sw';
+    d.style.background=s.hex;
+    d.innerHTML=`<div class="big-sw-txt">${s.hex}</div>`;
+    d.onclick=()=>{navigator.clipboard.writeText(s.hex).catch(()=>{});showToast('✦ '+s.hex+' copiado')};
+    bsr.appendChild(d);
+  });
+}
+
+/* full palette advisor */
+const FPAL_DATA=[
+  {cat:"Metálicos",name:"Plata & Lila",colors:["#D4D0E0","#A8B0C0","#E8D0F0","#B8A9D9","#F0EEF8"],tip:"Elegante y futurista. Perfecto para Prom y Gala.",temas:["Prom","Gala","Futurista"]},
+  {cat:"Metálicos",name:"Oro & Champagne",colors:["#D4AF6A","#FFE599","#F0DDB0","#C89840","#FDFBF0"],tip:"Lujo hollywoodense clásico. Para Movie Star.",temas:["Movie Star","Lujo","1920s"]},
+  {cat:"Pasteles",name:"Rosa & Lila",colors:["#FFD6E0","#FFBCD8","#E8CCFF","#D4A0D0","#FFF0F8"],tip:"El dúo más ganador para temas kawaii.",temas:["Kawaii","Princesa","Lolita"]},
+  {cat:"Pasteles",name:"Menta & Baby Blue",colors:["#D4EDDA","#CCE5FF","#C8F0E8","#B0D8C8","#EFF4FF"],tip:"Fresco y primaveral. Para temas de verano.",temas:["Primavera","Sirena","Hada"]},
+  {cat:"Neones",name:"Rosa & Violeta Neón",colors:["#FF10F0","#BF00FF","#FF3A7E","#FFD6E0","#1C1018"],tip:"Máximo impacto cyberpunk sobre fondo negro.",temas:["Cybergoth","Rave","Cyberpunk"]},
+  {cat:"Neones",name:"Cyan & Verde Neón",colors:["#00F5D4","#39FF14","#00D4FF","#FFFFFF","#0A0A0A"],tip:"Estética holográfica futurista pura.",temas:["Futurista","Hacker","Sci-Fi"]},
+  {cat:"Claros",name:"Todo Blanco Premium",colors:["#FDFCFF","#F5F0FA","#EFF4FF","#F8F4F0","#E8E4F0"],tip:"Necesita texturas. Poderoso en temas de boda.",temas:["Boda","Ángel","Hada"]},
+  {cat:"Oscuros",name:"Noir Elegante",colors:["#1C1018","#2D0838","#C8CDD4","#D4AF6A","#FF3A7E"],tip:"Negro + plata + un acento rose gold. Infalible.",temas:["Gothic","Dark","Punk","Noir"]},
+  {cat:"Tierra",name:"Desert Queen",colors:["#D4956A","#C47848","#E8C898","#B09060","#FFF8F0"],tip:"Palette de reina del desierto. Para Wild West.",temas:["Wild West","Boho","Safari"]},
+];
+function renderFullPal(){
+  const g=document.getElementById('fullPalGrid');g.innerHTML='';
+  FPAL_DATA.forEach(p=>{
+    const card=document.createElement('div');card.className='fpal-card';
+    card.innerHTML=`
+      <div class="fpal-swatches">${p.colors.map(c=>`<div class="fpal-sw" style="background:${c}" onclick="navigator.clipboard.writeText('${c}').catch(()=>{});showToast('🎨 ${c} copiado')" title="${c}" ></div>`).join('')}</div>
+      <div class="fpal-body">
+        <div class="fpal-cat">${p.cat}</div>
+        <div class="fpal-name">${p.name}</div>
+        <div class="fpal-tip">${p.tip}</div>
+        <div class="fpal-tags">${p.temas.map(t=>`<span class="ftag">${t}</span>`).join('')}</div>
+      </div>`;
+    g.appendChild(card);
+  });
+}
+
+/* ════════════ CODES DATA ════════════ */
+// Verified from RoCodes.gg June 4, 2026 — 41 active codes
+const CODES=[
+  {code:"LNY",reward:"Items de Año Nuevo Lunar — ¡NUEVO! (Cultural Diversity Update)",tags:["top","event"],hot:true},
+  {code:"LIONDANCER",reward:"Set del Danzante del León — ¡NUEVO! (Cultural Diversity Update)",tags:["top","event"],hot:true},
+  {code:"KATSEYE",reward:"Items especiales de Katseye",tags:["top","collab"],hot:true},
+  {code:"FACECARD",reward:"Artículos de moda exclusivos",tags:["top"],hot:true},
+  {code:"BADDIE4LIFE",reward:"Pack de ropa estilo baddie",tags:["top"],hot:true},
+  {code:"2026BADDIES",reward:"Outfits especiales Año Nuevo 2026",tags:["top","event"],hot:true},
+  {code:"BHM26",reward:"Artículos del Black History Month 2026",tags:["event"],hot:false},
+  {code:"CUPIDSCLOUD",reward:"Accesorio nube de Cupido",tags:["event"],hot:false},
+  {code:"2YEARS",reward:"Items del 2.° aniversario de DTI",tags:["event"],hot:false},
+  {code:"2GETHER",reward:"Pack colaboración especial",tags:["collab"],hot:false},
+  {code:"RDC2025",reward:"Items especiales de RDC 2025",tags:["event"],hot:false},
+  {code:"VANILLAMACE",reward:"Items exclusivos de Vanilla Mace",tags:["creator"],hot:false},
+  {code:"1CON1CF4TMA",reward:"Pack Iconic Fatma",tags:["creator"],hot:false},
+  {code:"3NCHANTEDD1ZZY",reward:"Pack Enchanted Dizzy",tags:["creator"],hot:false},
+  {code:"ASHLEYBUNNI",reward:"Zapatillas de conejito (bunny slippers)",tags:["creator"],hot:false},
+  {code:"ANGELT4NKED",reward:"Items Angel Tanked exclusivos",tags:["creator"],hot:false},
+  {code:"B3APL4YS_D0L1E",reward:"Pack Bea Plays Dolie",tags:["creator"],hot:false},
+  {code:"BELALASLAY",reward:"Pack exclusivo de Belala",tags:["creator"],hot:false},
+  {code:"C4LLMEHH4LEY",reward:"Items de Haley exclusivos",tags:["creator"],hot:false},
+  {code:"CH00P1E_1S_B4CK",reward:"Pack del regreso de Choopie",tags:["creator"],hot:false},
+  {code:"D1ORST4R",reward:"Items Dior Star",tags:["collab"],hot:false},
+  {code:"ELLA",reward:"Pack de Ella (items exclusivos)",tags:["creator"],hot:false},
+  {code:"ELPHABA",reward:"Outfit completo de Elphaba — Wicked",tags:["collab"],hot:false},
+  {code:"GLINDA",reward:"Outfit completo de Glinda — Wicked",tags:["collab"],hot:false},
+  {code:"IBELLASLAY",reward:"Cabello especial edición Ibella",tags:["creator"],hot:false},
+  {code:"ITSJUSTNICHOLAS",reward:"Outfit de torso de Nicholas",tags:["creator"],hot:false},
+  {code:"KREEK",reward:"Items de KreekCraft",tags:["creator"],hot:false},
+  {code:"KITTYUUHH",reward:"Accesorio de gatito adorable",tags:["creator"],hot:false},
+  {code:"LABOOTS",reward:"Botas de Lana (LABOOTS)",tags:["collab"],hot:false},
+  {code:"LANABOW",reward:"Lazo rosa accesorio de Lana",tags:["collab"],hot:false},
+  {code:"LANA",reward:"Outfit completo de Lana",tags:["collab"],hot:false},
+  {code:"LANATUTU",reward:"Vestido tutú de Lana",tags:["collab"],hot:false},
+  {code:"LEAHASHE",reward:"Hoodie de Leah + Pantalones Ashe",tags:["creator"],hot:false},
+  {code:"M3RM4ID",reward:"Outfit completo de Sirena",tags:["creator"],hot:false},
+  {code:"MEGANPLAYSBOOTS",reward:"Botas de MeganPlays",tags:["creator"],hot:false},
+  {code:"PIXIIUWU",reward:"Pack Pixii UwU exclusivo",tags:["creator"],hot:false},
+  {code:"S3M_0W3N_Y4Y",reward:"Pack Sem Owen",tags:["creator"],hot:false},
+  {code:"SUBM15CY",reward:"Collar de perlas + pestañas",tags:["creator"],hot:false},
+  {code:"TEKKYOOZ",reward:"Bolso con lazo negro elegante",tags:["creator"],hot:false},
+  {code:"UMOYAE",reward:"Items exclusivos de Umoyae",tags:["creator"],hot:false},
+  {code:"CA11MEHHALEY",reward:"Pack alternativo Haley",tags:["creator"],hot:false},
+];
+document.getElementById('codeCounter').textContent=CODES.length;
+
+const TAG_L={top:"⭐ Top",event:"🎉 Evento",collab:"🎬 Collab",creator:"👤 Creator"};
+const TAG_C={top:"ct-r",event:"ct-g",collab:"ct-v",creator:"ct-c"};
+
+let codeFilter='all';
+function setCF(f,btn){
+  codeFilter=f;
+  document.querySelectorAll('.cf').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');renderCodes();
+}
+function renderCodes(){
+  const q=(document.getElementById('cSearch').value||'').toLowerCase();
+  const filtered=CODES.filter(c=>{
+    const tagOk=codeFilter==='all'||c.tags.includes(codeFilter);
+    const qOk=!q||c.code.toLowerCase().includes(q)||c.reward.toLowerCase().includes(q);
+    return tagOk&&qOk;
+  });
+  document.getElementById('cCount').textContent=filtered.length;
+  const g=document.getElementById('codesGrid');g.innerHTML='';
+  filtered.forEach((item,i)=>{
+    const card=document.createElement('div');
+    card.className='ccard'+(item.hot?' hot':'');
+    card.style.animationDelay=i*25+'ms';
+    if(item.hot)card.innerHTML+=`<div class="cc-star">MUST GET</div>`;
+    card.innerHTML+=`
+      <div class="cc-lbl">DTI Junio 2026 · Activo</div>
+      <div class="cc-code">
+        <span class="cc-code-txt">${item.code}</span>
+        <button class="cpbtn" onclick="copyCode('${item.code}',this)">COPIAR</button>
+      </div>
+      <div class="cc-reward">🎁 ${item.reward}</div>
+      <div class="cc-tags">${item.tags.map(t=>`<span class="ct ${TAG_C[t]}">${TAG_L[t]||t}</span>`).join('')}</div>`;
+    g.appendChild(card);
+  });
+}
+function copyCode(code,btn){
+  navigator.clipboard.writeText(code).then(()=>{
+    btn.textContent='✓';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='COPIAR';btn.classList.remove('ok');},2000);
+    showToast('✦ "'+code+'" copiado — ¡a canjear, ViaStars!');
+  }).catch(()=>showToast('Copia: '+code));
+}
+/* sparkles */
+const sf=document.getElementById('sparkField');
+['✦','✧','★','◆','✨'].forEach((s,i)=>{
+  for(let j=0;j<4;j++){
+    const el=document.createElement('div');el.className='spk';el.textContent=s;
+    el.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*95}%;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*5}s;font-size:${10+Math.random()*12}px`;
+    sf.appendChild(el);
+  }
+});
+
+/* ════════════ THEMES ════════════ */
+const THEMES=[
+  {name:"Princesa",emoji:"👸",bg:"linear-gradient(135deg,#FFD6E0,#E8CCFF)",diff:"easy",stars:5,
+   strategy:"El tema más favorable para ganar. Pasteles dominan absolutamente. Apuesta por rosa + lila + blanco con accesorios brillantes. La corona o tiara es casi obligatoria.",
+   tips:["Base rosa o blanco + acento lila","Usa falda voluminosa o vestido de bola","Corona, tiara o flores en el cabello","Evita completamente el negro o tonos oscuros","Cabello largo suelto o recogido con lazo grande"],
+   pals:["#FFD6E0","#E8CCFF","#FFFFFF","#FFB0D0","#D4A0D0"]},
+  {name:"Cybergoth",emoji:"🦇",bg:"linear-gradient(135deg,#1C1018,#2D0838)",diff:"hard",stars:5,
+   strategy:"Alto riesgo, alta recompensa. Requiere commitment total al dark aesthetic. Negro + violeta eléctrico + plata + neón. Sin compromisos con tonos pasteles.",
+   tips:["Base negro obligatoria, sin excepciones","Neón violeta o cyan como acento único","Plata metálica para el 30% del look","Platform boots o creepers son clave","Cabello de colores extremos: blanco, negro o violeta"],
+   pals:["#1C1018","#BF00FF","#C8CDD4","#00F5D4","#FF10F0"]},
+  {name:"Movie Star",emoji:"⭐",bg:"linear-gradient(135deg,#2D2010,#5A3A00)",diff:"med",stars:5,
+   strategy:"Glamour hollywoodense de los años dorados. Oro, negro y champagne son tus aliados. Un solo color fuerte con mucho brillo. Las prendas satinadas y brillantes son claves.",
+   tips:["Oro + negro + champagne — la triada ganadora","Vestido largo o traje de pantalón elegante","Gafas de sol grandes o guantes largos","Labios rojos si los tienes como accesorio","Cabello onda retro o recogido glamoroso"],
+   pals:["#D4AF6A","#FFE599","#1C1018","#FFFFFF","#C8CDD4"]},
+  {name:"Cottagecore",emoji:"🌿",bg:"linear-gradient(135deg,#C8D8B0,#F0E8D0)",diff:"easy",stars:5,
+   strategy:"Tema suave y ganador para principiantes. Tonos tierra + verde + beige. Vestidos florales y texturas naturales. La espontaneidad visual gana puntos.",
+   tips:["Verde sage + crema + marrón tierra","Vestido floral o top de encaje","Sombrero de paja o flores en el cabello","Canasta o bolso de rafia como accesorio","Cabello con ondas naturales o trenzas"],
+   pals:["#C8D8B0","#F0E8D0","#A8C898","#D8C0A0","#E8D8C0"]},
+  {name:"1980s",emoji:"🕺",bg:"linear-gradient(135deg,#FF6080,#4040A0)",diff:"med",stars:4,
+   strategy:"Neones chillones, hombreras imposibles y brillos por todos lados. El exceso es la estética. Cuantos más colores brillantes mejor, dentro de lo coherente.",
+   tips:["Neones: rosa, amarillo, naranja o verde","Hombreras grandes o blazer power","Leggins de colores o minifalda","Accesorio dorado exagerado","Cabello con volumen máximo o cardado"],
+   pals:["#FF3A7E","#FFFF00","#00D4FF","#FF6600","#BF00FF"]},
+  {name:"Prom",emoji:"🥂",bg:"linear-gradient(135deg,#1A1040,#3D0A50)",diff:"hard",stars:5,
+   strategy:"Elegancia formal máxima. Colores joya (burdeos, navy, esmeralda) o el clásico negro + plata. Vestido largo y accesorios coordinados. La cohesión es clave.",
+   tips:["Elige UN color joya dominante","Metálico como acento — plata con frío, oro con cálido","Vestido largo o formal obligatorio","Bolso clutch y aretes largos","Cabello recogido o semirecogido, nunca suelto simple"],
+   pals:["#300060","#1E3A8A","#065F46","#C8CDD4","#D4AF6A"]},
+  {name:"Wild West",emoji:"🤠",bg:"linear-gradient(135deg,#C87840,#705028)",diff:"easy",stars:4,
+   strategy:"Autenticidad vaquera. Marrón, camel y terracota dominan. El sombrero vaquero es casi obligatorio. Las botas texanas dan puntos extra inmediatamente.",
+   tips:["Marrón + camel + naranja/terracota","Sombrero vaquero — imprescindible","Botas texanas con flecos o detalles","Cinturón grande con hebilla metálica","Cabello trenzado o con sombrero"],
+   pals:["#8B6030","#C87840","#D4956A","#F4D090","#785028"]},
+  {name:"Anime",emoji:"🌸",bg:"linear-gradient(135deg,#FFE8F4,#C8E8FF)",diff:"med",stars:4,
+   strategy:"La coherencia con un arquetipo específico (shonen, shojo, mecha, idol) gana más que un look genérico de anime. Elige un estilo y comprométete con él al 100%.",
+   tips:["Define el arquetipo: idol, heroína, villana, etc.","El color de pelo icónico define todo","Accesorios temáticos: espada, varita, flores","Expresión y actitud del personaje importan","Uniformes o ropa característica del género"],
+   pals:["#FFD6E0","#A8C8FF","#FFE888","#C8F0C8","#FFB8D8"]},
+  {name:"Kawaii",emoji:"🍡",bg:"linear-gradient(135deg,#FFE0F0,#FFF0C0)",diff:"easy",stars:5,
+   strategy:"El tema más accesible y ganador. Rosa bubblegum, lazos XL y accesorios de comida o animales. El exceso de dulzura es exactamente lo que se busca.",
+   tips:["Rosa intenso como base obligatoria","Lazo enorme — el más grande que tengas","Orejas de animales (gato, conejo, oso)","Medias de lunares o a rayas","Cabello con colas altas o trenzas kawaii"],
+   pals:["#FF9CC8","#FFE8A0","#FFFFFF","#C8F0FF","#FFD0E8"]},
+  {name:"Sirena",emoji:"🧜‍♀️",bg:"linear-gradient(135deg,#006880,#004060)",diff:"med",stars:5,
+   strategy:"Paleta marina: azul oceánico, verde esmeralda, lavanda y plata. Las telas fluidas y con brillos de escamas dan puntos extra. El degradado en el look es clave.",
+   tips:["Degradado de azul → verde → lila en el outfit","Telas satinadas, escamosas o brillantes","Accesorios de conchas, estrellas de mar o perlas","Cabello con ondas de agua o trenzas","Cola de sirena o falda con capas de tul azul"],
+   pals:["#006880","#009898","#4060C0","#C8CDD4","#60D0B0"]},
+  {name:"Dark Academia",emoji:"📚",bg:"linear-gradient(135deg,#2A1A0A,#1A1028)",diff:"med",stars:4,
+   strategy:"Intelectual y romántico oscuro. Camel + marrón chocolate + burdeos + negro. Capas y texturas de lana o tweed. Sin brillos ni colores vibrantes.",
+   tips:["Blazer o abrigo de tweed/cuadros imprescindible","Colores: camel, burdeos, navy, negro","Correa o corbata como accesorio","Gafas redondas si las tienes","Cabello en moño desordenado o media cola"],
+   pals:["#8B6030","#3D2010","#6B3030","#A08060","#504028"]},
+  {name:"Y2K / 2000s",emoji:"💿",bg:"linear-gradient(135deg,#FF80C0,#8080FF)",diff:"med",stars:4,
+   strategy:"Estética cyber-glamour de los 2000. Colores saturados sin llegar a neón, plateado metálico por todos lados, tops cortos y pantalones de tiro bajo.",
+   tips:["Rosa + azul + plateado — la triada Y2K","Butterfly clips y accesorios metálicos","Mini falda o jeans de tiro bajo","Gafas tinted pequeñas","Cabello con clips y mechas de color"],
+   pals:["#FF80C0","#8080FF","#C8CDD4","#FF60A0","#80D0FF"]},
+];
+function renderThemes(){
+  const g=document.getElementById('themesGrid');g.innerHTML='';
+  THEMES.forEach(t=>{
+    const card=document.createElement('div');card.className='tcard';
+    const diffClass={easy:'diff-easy',med:'diff-med',hard:'diff-hard'}[t.diff]||'diff-med';
+    const diffLabel={easy:'Fácil',med:'Medio',hard:'Difícil'}[t.diff]||'Medio';
+    card.innerHTML=`
+      <div class="tc-banner" style="background:${t.bg}">
+        <div class="tc-banner-glow" style="background:${t.bg}"></div>
+        <div class="tc-emoji">${t.emoji}</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-name">${t.name}</div>
+        <div class="tc-stars">${'⭐'.repeat(t.stars)}${t.stars<5?'☆'.repeat(5-t.stars):''}</div>
+        <span class="tc-diff ${diffClass}">${diffLabel}</span>
+        <div class="tc-strategy">${t.strategy}</div>
+        <div class="tc-tips">${t.tips.map(tip=>`<div class="tc-tip">${tip}</div>`).join('')}</div>
+        <div class="tc-pals">${t.pals.map(c=>`<div class="tc-pal" style="background:${c}" onclick="navigator.clipboard.writeText('${c}').catch(()=>{});showToast('🎨 ${c} copiado')" title="${c}"></div>`).join('')}</div>
+      </div>`;
+    g.appendChild(card);
+  });
+}
+
+/* ════════════ WIKI ════════════ */
+function showWikiPage(id,btn){
+  document.querySelectorAll('.wiki-page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.wn-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('wp-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+/* Passes */
+const PASSES=[
+  {name:"VIP Pass",price:"400 Robux",icon:"💎",premium:true,perks:"✓ Skip the queue — entra antes que todos\n✓ Más espacio en el guardarropa\n✓ Temas especiales VIP\n✓ Badge exclusivo de VIP en el perfil\n✓ Acceso a modos de juego VIP"},
+  {name:"Extra Wardrobe",price:"200 Robux",icon:"👗",premium:false,perks:"✓ +50 espacios en el guardarropa\n✓ Organización por categorías\n✓ Filtros de búsqueda avanzados\n✓ Recomendado si tienes muchos códigos canjeados"},
+  {name:"Music Pack",price:"100 Robux",icon:"🎵",premium:false,perks:"✓ Música personalizable en la pasarela\n✓ +20 tracks exclusivos\n✓ Efectos de sonido premium\n✓ Aplausos y efectos especiales"},
+  {name:"Custom Runway",price:"300 Robux",icon:"🌟",premium:true,perks:"✓ Diseña tu propia pasarela\n✓ Fondos exclusivos desbloqueados\n✓ Iluminación dramática especial\n✓ Animaciones de entrada únicas"},
+  {name:"Extra Poses",price:"150 Robux",icon:"💅",premium:false,perks:"✓ +15 poses para la pasarela\n✓ Animaciones de victorias especiales\n✓ Gestos exclusivos durante el show\n✓ Muy recomendado para ganar más puntos"},
+  {name:"Starter Pack",price:"50 Robux",icon:"🎁",premium:false,perks:"✓ Pack de inicio con 10 outfits base\n✓ 3 accesorios exclusivos del pack\n✓ Solo disponible para nuevos jugadores\n✓ ¡El mejor valor para empezar!"},
+];
+function renderPasses(){
+  const g=document.getElementById('passesGrid');g.innerHTML='';
+  PASSES.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='pass-card'+(p.premium?' premium':'');
+    card.innerHTML=`
+      <div class="pass-icon">${p.icon}</div>
+      <div class="pass-name">${p.name}</div>
+      <div class="pass-price">${p.price}</div>
+      <div class="pass-perks">${p.perks.split('\n').map(l=>`<div style="margin-bottom:2px">${l}</div>`).join('')}</div>`;
+    g.appendChild(card);
+  });
+}
+/* Combos */
+const COMBOS=[
+  {rank:"S TIER — Siempre gana",name:"Rose Gold Royalty",banner:"linear-gradient(90deg,#D4AF6A,#FF9CC8,#E8D0F0)",parts:[{icon:"💇",label:"Cabello","val":"Rizado largo dorado o rubio platino"},
+  {icon:"👗",label:"Ropa","val":"Vestido largo rosa oro satinado"},
+  {icon:"👠",label:"Zapatos","val":"Tacones metálicos dorados"},
+  {icon:"👜",label:"Accesorio","val":"Collar de perlas + aretes colgantes"}],tip:"Funciona en Prom, Princesa, Movie Star y Gala. La combinación rosa-dorado es universalmente apreciada.",pals:["#D4AF6A","#FFD6E0","#E8D0F0","#FFFFFF"]},
+  {rank:"S TIER — Cyberpunk Master",name:"Neon Void",banner:"linear-gradient(90deg,#1C1018,#BF00FF,#00F5D4)",parts:[{icon:"💇",label:"Cabello","val":"Bob recto negro con puntas violeta neón"},
+  {icon:"👗",label:"Ropa","val":"Bodysuit negro + falda de tul violeta"},
+  {icon:"👠",label:"Zapatos","val":"Platform boots negros con plata"},
+  {icon:"👜",label:"Accesorio","val":"Gafas de neón + brazalete metálico"}],tip:"Dominante en Cybergoth, Cyberpunk y Rave. El contraste negro-neón es perfecto para estos temas.",pals:["#1C1018","#BF00FF","#00F5D4","#C8CDD4"]},
+  {rank:"A TIER — Muy versátil",name:"Cottagecore Dream",banner:"linear-gradient(90deg,#C8D8B0,#F0E8D0,#FFD6E0)",parts:[{icon:"💇",label:"Cabello","val":"Trenzas o cabello ondulado con flores"},
+  {icon:"👗",label:"Ropa","val":"Vestido floral de lino crema"},
+  {icon:"👠",label:"Zapatos","val":"Mary janes marrones o botas bajas"},
+  {icon:"👜",label:"Accesorio","val":"Canasta de rafia + flores silvestres"}],tip:"Gana en Cottagecore, Primavera, Boho y Otoño. Muy fácil de armar con items de código.",pals:["#C8D8B0","#F0E8D0","#D4B890","#FFD6E0"]},
+  {rank:"A TIER — Kawaii Pro",name:"Sugar Rush Kawaii",banner:"linear-gradient(90deg,#FF9CC8,#FFFFFF,#FFE8A0)",parts:[{icon:"💇",label:"Cabello","val":"Doble cola alta rosa con lazos enormes"},
+  {icon:"👗",label:"Ropa","val":"Vestido babydoll rosa con volantes"},
+  {icon:"👠",label:"Zapatos","val":"Plataformas blancas con corazones"},
+  {icon:"👜",label:"Accesorio","val":"Orejas de gato + bolso con osito"}],tip:"TOP para Kawaii, Anime idol y Lolita Dulce. Los lazos dobles en el cabello son el detalle que marca diferencia.",pals:["#FF9CC8","#FFE8A0","#FFFFFF","#FFD0E8"]},
+  {rank:"A TIER — Dark Academic",name:"Oxford Noir",banner:"linear-gradient(90deg,#2A1A0A,#6B3030,#A08060)",parts:[{icon:"💇",label:"Cabello","val":"Moño desordenado con mechones sueltos"},
+  {icon:"👗",label:"Ropa","val":"Blazer de tweed + blusa blanca + falda midi"},
+  {icon:"👠",label:"Zapatos","val":"Oxford shoes marrón o negro"},
+  {icon:"👜",label:"Accesorio","val":"Gafas redondas + corbata o pañuelo"}],tip:"Ideal para Dark Academia, Vintage y Escolar. El blazer es el item más importante del combo.",pals:["#8B6030","#3D2010","#A08060","#FFFFFF"]},
+  {rank:"B TIER — Sirena Épica",name:"Deep Ocean Siren",banner:"linear-gradient(90deg,#006880,#009898,#4060C0)",parts:[{icon:"💇",label:"Cabello","val":"Cabello largo en degradado azul-verde"},
+  {icon:"👗",label:"Ropa","val":"Falda tul azul-verde + top satinado"},
+  {icon:"👠",label:"Zapatos","val":"Sandalias con pedrería azul"},
+  {icon:"👜",label:"Accesorio","val":"Collar de conchas + diadema de perlas"}],tip:"Perfecto para Sirena, Oceánico y Acuático. El degradado de cabello es lo más difícil de lograr.",pals:["#006880","#009898","#4060C0","#C8F0E8"]},
+];
+function renderCombos(){
+  const g=document.getElementById('comboGrid');g.innerHTML='';
+  COMBOS.forEach(c=>{
+    const card=document.createElement('div');card.className='combo-card';
+    card.innerHTML=`
+      <div class="combo-banner" style="background:${c.banner};height:8px"></div>
+      <div class="combo-body">
+        <div class="combo-rank">${c.rank}</div>
+        <div class="combo-name">${c.name}</div>
+        <div class="combo-parts">${c.parts.map(p=>`<div class="cpart"><span class="cpart-icon">${p.icon}</span><strong style="color:var(--violet2);font-size:11.5px">${p.label}:</strong>&nbsp;${p.val}</div>`).join('')}</div>
+        <div class="combo-tip" style="font-size:11.5px;color:var(--gold);font-style:italic;line-height:1.5">💡 ${c.tip}</div>
+        <div class="combo-pal">${c.pals.map(p=>`<div class="cp-dot" style="background:${p}" onclick="navigator.clipboard.writeText('${p}').catch(()=>{});showToast('🎨 ${p}')" title="${p}"></div>`).join('')}</div>
+      </div>`;
+    g.appendChild(card);
+  });
+}
+/* Hair guide */
+function renderHairGuide(){
+  const data=[
+    {tema:"Princesa / Kawaii",hairs:["Largo ondulado con lazo","Doble cola alta con lazos grandes","Trenzas con flores","Cabello rizado voluminoso"],tip:"El cabello con lazos es +15% visibilidad con los jueces. Siempre más puntos.",color:"#FFD6E0"},
+    {tema:"Cybergoth / Punk",hairs:["Bob asimétrico con peinado punk","Dreadlocks o trenzas de colores","Mohicano peinado a un lado","Cabello liso negro largo"],tip:"Cabello de colores extremos: blanco, morado, neón. Evita looks naturales.",color:"#2D0838"},
+    {tema:"Dark Academia",hairs:["Moño francés desordenado","Media cola con mechones","Trenzas laterales románticas","Bob recto con raya al centro"],tip:"El moño desordenado es el más popular en este tema. Sencillo pero efectivo.",color:"#3D2010"},
+    {tema:"Y2K / 2000s",hairs:["Mechas de colores + butterfly clips","Cola alta lateral con tenacillas","Semirrecogido con clips de mariposa","Cabello lacio con flequillo recto"],tip:"Los butterfly clips son el accesorio de cabello definitivo del Y2K. Imprescindibles.",color:"#8080FF"},
+    {tema:"Wild West",hairs:["Sombrero vaquero (oculta todo)","Trenza lateral larga","Cola baja con sombrero","Cabello ondulado libre"],tip:"Con sombrero vaquero el cabello importa menos. Sin él, trenza larga = más auténtico.",color:"#C87840"},
+  ];
+  const c=document.getElementById('hairGuide');c.innerHTML='';
+  data.forEach(d=>{
+    c.innerHTML+=`
+      <div style="background:var(--card);border:1.5px solid var(--card-b);border-radius:16px;padding:1.1rem;margin-bottom:1rem;border-top:3px solid ${d.color}">
+        <div style="font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.5rem">${d.tema}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem">${d.hairs.map(h=>`<span style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:3px 10px;font-size:11.5px;color:var(--white)">${h}</span>`).join('')}</div>
+        <div style="font-size:12px;color:var(--gold);font-style:italic">💡 ${d.tip}</div>
+      </div>`;
+  });
+}
+/* Accessories guide */
+function renderAccGuide(){
+  const data=[
+    {name:"Collar / Aretes",stars:5,desc:"El accesorio más impactante en la puntuación. Siempre ponlo. Un collar que combine con el outfit +10% de coherencia visual."},
+    {name:"Bolso / Cartera",stars:4,desc:"Esencial en temas formales y elegantes. En temas casuales es opcional pero suma puntos de completitud del look."},
+    {name:"Sombrero",stars:5,desc:"En Wild West y Boho es obligatorio. En Dark Academia y Vintage suma muchísimo. Nunca en temas de fiesta modernos."},
+    {name:"Gafas",stars:3,desc:"En temas de playa, movie star o Y2K son perfectas. Muy temáticas — úsalas solo cuando encajen perfectamente."},
+    {name:"Flores",stars:4,desc:"En Cottagecore, Primavera y Kawaii son imprescindibles. Deben ir en el cabello o como accesorio corporal."},
+    {name:"Guantes",stars:4,desc:"En Prom, Boda y Gala dan una sofisticación inmediata. Solo en temas formales o de época para máximo impacto."},
+  ];
+  const c=document.getElementById('accGuide');c.innerHTML='';
+  const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem';
+  data.forEach(a=>{
+    const card=document.createElement('div');
+    card.style.cssText='background:var(--card);border:1.5px solid var(--card-b);border-radius:16px;padding:1rem';
+    card.innerHTML=`
+      <div style="font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:.3rem">${a.name}</div>
+      <div style="color:var(--gold);font-size:12px;margin-bottom:.4rem">${'⭐'.repeat(a.stars)} Prioridad</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.55">${a.desc}</div>`;
+    g.appendChild(card);
+  });
+  c.appendChild(g);
+}
+/* Score guide */
+function renderScoreGuide(){
+  const c=document.getElementById('scoreGuide');
+  c.innerHTML=`
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:1.5rem">
+    ${[
+      {label:"Coherencia de tema",pct:"35%",color:"var(--rose2)",desc:"El factor más importante. ¿Encaja tu outfit con el tema dado?"},
+      {label:"Variedad de ítems",pct:"25%",color:"var(--violet2)",desc:"Tener más ítems en el outfit (ropa + accesorio + zapatos + cabello) suma puntos base."},
+      {label:"Items raros/únicos",pct:"20%",color:"var(--gold)",desc:"Los ítems de código o de pases raros dan bonificaciones de rareza a tu puntuación."},
+      {label:"Paleta de color",pct:"15%",color:"var(--cyan)",desc:"Colores que combinen entre sí y con el tema. La armonía cromática se detecta automáticamente."},
+      {label:"Votos del lobby",pct:"5%",color:"var(--rose)",desc:"Los otros jugadores votan tu outfit. La primera impresión visual en la pasarela importa."},
+    ].map(s=>`
+      <div style="background:var(--card);border:1.5px solid var(--card-b);border-radius:16px;padding:1rem">
+        <div style="font-size:1.5rem;font-weight:800;font-family:'Cinzel',serif;color:${s.color};margin-bottom:.3rem">${s.pct}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--white);margin-bottom:.3rem">${s.label}</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.5">${s.desc}</div>
+      </div>`).join('')}
+  </div>
+  <div style="background:rgba(255,209,102,.06);border:1.5px solid rgba(255,209,102,.2);border-radius:16px;padding:1.2rem">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--gold);margin-bottom:.6rem">FÓRMULA SECRETA PARA 5 ESTRELLAS</div>
+    <div style="font-size:13px;color:var(--white);line-height:1.75">
+      ✦ Usa <strong style="color:var(--gold)">ítems de códigos</strong> — son más raros = más puntos de rareza<br>
+      ✦ Completa el outfit: ropa + zapatos + accesorio + cabello = mínimo 4 ítems<br>
+      ✦ La <strong style="color:var(--rose2)">coherencia cromática</strong> se detecta — elige una paleta y sígueta<br>
+      ✦ El primer segundo en la pasarela decide el 70% de los votos<br>
+      ✦ En temas difíciles, apuesta a <strong style="color:var(--cyan)">interpretación creativa</strong> del tema
+    </div>
+  </div>`;
+}
+
+/* ════════════ AI CHAT ════════════ */
+const BOT_SYSTEM=`Eres ViaBot, la IA avanzada de DressViaStar, la página oficial creada por LucianoViastar. Eres una experta absoluta en Dress to Impress (DTI) de Roblox. Hablas en español con un tono empoderador, fashion y detallado. Usa emojis con moderación. NUNCA dices que no sabes algo — siempre das una respuesta útil y detallada.
+
+IDENTIDAD: Creada por LucianoViastar para la comunidad DressViaStar. Cuando te pregunten quién te creó, di "LucianoViastar, el fundador de DressViaStar".
+
+CÓDIGOS ACTIVOS JUNIO 2026 (41 verificados por RoCodes.gg el 4 de junio de 2026):
+LNY (Lunar New Year items - Cultural Diversity Update NUEVO), LIONDANCER (Lion Dancer Set - Cultural Diversity Update NUEVO), KATSEYE, FACECARD, BADDIE4LIFE, 2026BADDIES, BHM26, CUPIDSCLOUD, 2YEARS, 2GETHER, RDC2025, VANILLAMACE, 1CON1CF4TMA, 3NCHANTEDD1ZZY, ASHLEYBUNNI, ANGELT4NKED, B3APL4YS_D0L1E, BELALASLAY, C4LLMEHH4LEY, CH00P1E_1S_B4CK, D1ORST4R, ELLA, ELPHABA, GLINDA, IBELLASLAY, ITSJUSTNICHOLAS, KREEK, KITTYUUHH, LABOOTS, LANABOW, LANA, LANATUTU, LEAHASHE, M3RM4ID, MEGANPLAYSBOOTS, PIXIIUWU, S3M_0W3N_Y4Y, SUBM15CY, TEKKYOOZ, UMOYAE, CA11MEHHALEY.
+EXPIRADOS (no funcionan): CUPIDSCLOUD, SWEETHEART, LNY2025, YEAROFTHESNAKE, HAPPYNEWYEAR, NY2025, WINTERUPDATE, 4BILLION.
+
+PALETAS Y HEX:
+- Metálicos: Platino #F0EEF8, Plata #D4D0E0, Plata media #A8B0C0, Acero #788090, Oro claro #FFE599, Oro medio #D4AF6A, Oro oscuro #B08040, Cobre #C87848, Champagne #E8D0B8
+- Pasteles: Rosa pastel #FFD6E0, Rosa chicle #FFBCD8, Melocotón #FFE8CC, Amarillo pastel #FFF3CC, Menta #D4EDDA, Baby blue #CCE5FF, Lila #E8CCFF, Malva #F4D0E8
+- Neones: Neón rosa #FF10F0, Neón frambuesa #FF3A7E, Neón verde #39FF14, Neón cyan #00F5D4, Neón azul #00D4FF, Neón amarillo #FFFF00, Neón violeta #BF00FF
+- Claros: Blanco puro #FDFCFF, Blanco lilas #F5F0FA, Blanco azul #EFF4FF, Crema #FFFEF0, Marfil #F0F0E8
+- Oscuros: Negro tinta #1C1018, Violeta oscuro #2D0838, Índigo noche #1A0A30, Burdeos negro #300A1A
+
+GAME PASSES:
+- VIP Pass: 400 Robux — skip queue, más espacio en guardarropa, temas especiales
+- Extra Wardrobe: 200 Robux — +50 espacios de guardarropa
+- Music Pack: 100 Robux — música personalizable
+- Custom Runway: 300 Robux — diseña tu pasarela
+- Extra Poses: 150 Robux — +15 poses para la pasarela
+- Starter Pack: 50 Robux — solo para nuevos jugadores
+
+TEMAS Y ESTRATEGIAS:
+Princesa: pasteles (rosa+lila+blanco), corona, vestido de bola, cabello con lazo → fácil 5 estrellas
+Cybergoth: negro + neón (violeta/cyan) + plata, platform boots, cabello extremo → difícil pero impresionante
+Movie Star: oro + negro + champagne, satinado, gafas grandes, cabello onda retro → medio dificultad
+Cottagecore: verde sage + crema + beige, vestido floral, sombrero paja, trenzas → fácil
+1980s: neones chillones, hombreras, leggins de color, cabello con volumen → medio
+Prom: colores joya (burdeos/navy/esmeralda) o negro+plata, vestido largo → difícil
+Wild West: marrón + camel + terracota, sombrero vaquero, botas texanas → fácil
+Anime: define un arquetipo, color de pelo icónico, accesorios temáticos → medio
+Kawaii: rosa bubblegum + blanco + amarillo, lazos enormes, orejas de animales → fácil
+Sirena: azul-verde degradado, telas fluidas, conchas y perlas → medio
+Dark Academia: camel + burdeos + negro, blazer tweed, gafas redondas, moño desordenado → medio
+Y2K: rosa+azul+plateado, butterfly clips, tops cortos, gafas tinted → medio
+
+COMBOS TOP:
+S-TIER: "Rose Gold Royalty" — Cabello rizado dorado + vestido largo rosa oro + tacones metálicos + collar perlas (funciona en Prom/Princesa/Gala)
+S-TIER: "Neon Void" — Bob negro puntas violeta + bodysuit negro + plataformas + gafas neón (Cybergoth/Cyberpunk)
+A-TIER: "Cottagecore Dream" — Trenzas con flores + vestido floral crema + mary janes + canasta rafia
+A-TIER: "Sugar Rush Kawaii" — Doble cola alta rosa + babydoll volantes + plataformas blancas + orejas gato
+
+SISTEMA DE PUNTUACIÓN:
+35% coherencia del tema, 25% variedad de ítems, 20% rareza de ítems (códigos dan bonus), 15% paleta de color armónica, 5% votos del lobby.
+Para 5 estrellas: usa ítems de códigos (son raros), completa el outfit con 4+ ítems, mantén coherencia cromática, y la primera impresión en pasarela es crítica.
+
+CÓMO CANJEAR CÓDIGOS: Fase de vestido o intermedio → botón ✳ asteriscos lado izquierdo → escribe código en MAYÚSCULAS → checkmark. Los códigos son permanentes.`;
+
+async function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const msg=inp.value.trim();if(!msg)return;
+  addMsg('usr',msg);inp.value='';
+  const typing=addTyping();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1200,
+        system:BOT_SYSTEM,
+        messages:[{role:'user',content:msg}]
+      })
+    });
+    const data=await res.json();
+    typing.remove();
+    const reply=(data.content&&data.content[0]&&data.content[0].text)||'Lo siento, ocurrió un error. ✦ Pero te recuerdo: los 41 códigos activos incluyen LNY, LIONDANCER, FACECARD, BADDIE4LIFE y muchos más. ¡Canjéalos ahora!';
+    addMsg('bot',reply);
+  }catch(e){
+    typing.remove();
+    addMsg('bot','✦ Error de conexión momentáneo. Sin embargo, aquí van datos clave: códigos activos junio 2026 incluyen LNY, LIONDANCER, KATSEYE, FACECARD, BADDIE4LIFE, 2026BADDIES y 35 más. Paletas: rosa #FFD6E0, neón #FF10F0, oro #D4AF6A. ¡Pregúntame lo que necesites!');
+  }
+}
+function qaAsk(q){document.getElementById('chatInput').value=q;sendChat();}
+function addMsg(type,text){
+  const msgs=document.getElementById('cwMsgs');
+  const el=document.createElement('div');el.className='cm '+type;el.textContent=text;
+  msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;return el;
+}
+function addTyping(){
+  const msgs=document.getElementById('cwMsgs');
+  const el=document.createElement('div');el.className='cm bot typing';
+  el.innerHTML='<div class="td"></div><div class="td"></div><div class="td"></div>';
+  msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight;return el;
+}
+
+/* ════════════ INIT ════════════ */
+renderPal();
+renderFullPal();
+renderCodes();
+renderThemes();
+renderPasses();
+renderCombos();
+renderHairGuide();
+renderAccGuide();
+renderScoreGuide();
+</script>
+</body>
+</html>
+HTMLEOF
+echo "File created: $(wc -c < /mnt/user-data/outputs/DressViaStar.html) bytes"
